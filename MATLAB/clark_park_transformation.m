@@ -1,0 +1,25 @@
+clear;clc;close all;
+I= 10;
+f=50;
+we= 2*pi*f;
+t=linspace(0,(3/f),3000);
+ia= I*cos(we*t);
+ib= I*cos(we*t - 2*pi/3);
+ic= I*cos(we*t + 2*pi/3);
+plot(t,ia); grid on;
+title("I_a"); ylabel("I_a");xlabel("time");
+hold on;
+plot(t,ib);
+plot(t,ic);
+plot(t,ia+ib+ic);
+i_alpha= ia;
+i_beta= (ia+2*ib)/sqrt(3);
+plot(t,sqrt(i_alpha.^2+i_beta.^2));
+theta=we*t -pi/2;
+i_d=i_alpha.*cos(theta) + i_beta.*sin(theta);
+i_q= -i_alpha.*sin(theta)+ i_beta.*cos(theta);
+hold off;
+figure;
+plot(t, i_q); hold on;
+plot(t,i_d);legend("i_q","i_d");
+
